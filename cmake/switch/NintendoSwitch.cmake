@@ -8,14 +8,27 @@ include_guard(GLOBAL)
 include(Platform/Generic-dkP)
 
 # Platform identification flags
-set(NINTENDO_SWITCH TRUE)
+if (CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch")
+	set(NINTENDO_SWITCH 1)
+elseif (CMAKE_SYSTEM_NAME STREQUAL "NintendoSwitch2")
+	set(NINTENDO_SWITCH 2)
+else()
+	message(FATAL_ERROR "Invalid system name: ${CMAKE_SYSTEM_NAME}")
+endif()
 
 # Platform settings
-set(NX_ARCH_SETTINGS "-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -ftls-model=local-exec")
-set(NX_COMMON_FLAGS  "-ffunction-sections -fdata-sections -D__SWITCH__")
-set(NX_LINKER_FLAGS  "-L${NX_ROOT}/lib -L${DEVKITPRO}/portlibs/switch/lib -fPIE -specs=${NX_ROOT}/switch.specs")
-set(NX_STANDARD_LIBRARIES "-lnx -lm")
 set(NX_STANDARD_INCLUDE_DIRECTORIES "${NX_ROOT}/include")
+if (NINTENDO_SWITCH STREQUAL 1)
+	set(NX_ARCH_SETTINGS "-march=armv8-a+crc+crypto -mtune=cortex-a57 -mtp=soft -ftls-model=local-exec")
+	set(NX_COMMON_FLAGS  "-ffunction-sections -fdata-sections -D__SWITCH__")
+	set(NX_LINKER_FLAGS  "-L${NX_ROOT}/lib -L${DEVKITPRO}/portlibs/switch/lib -fPIE -specs=${NX_ROOT}/switch.specs")
+	set(NX_STANDARD_LIBRARIES "-lnx -lm")
+elseif (NINTENDO_SWITCH STREQUAL 2)
+	set(NX_ARCH_SETTINGS "-march=armv8.2-a+crypto+pauth+rcpc -mtune=cortex-a78 -mtp=soft -ftls-model=local-exec")
+	set(NX_COMMON_FLAGS  "-ffunction-sections -fdata-sections -D__SWITCH__ -D__SWITCH2__")
+	set(NX_LINKER_FLAGS  "-L${NX_ROOT}/lib -L${DEVKITPRO}/portlibs/switch2/lib -fPIE -specs=${NX_ROOT}/switch.specs")
+	set(NX_STANDARD_LIBRARIES "-loz -lm")
+endif()
 
 # Enable position-independent code
 set(CMAKE_POSITION_INDEPENDENT_CODE ON)

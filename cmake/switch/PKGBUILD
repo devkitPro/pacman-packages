@@ -1,6 +1,6 @@
 # Maintainer: WinterMute <davem@devkitpro.org>
 pkgname=switch-cmake
-pkgver=1.5.2
+pkgver=1.6.0
 pkgrel=1
 pkgdesc="CMake support for Nintendo Switch"
 arch=('any')
@@ -8,7 +8,9 @@ url='https://devkitpro.org/'
 source=(
   'aarch64-none-elf-cmake'
   'Switch.cmake'
+  'Switch2.cmake'
   'NintendoSwitch.cmake'
+  'NintendoSwitch2.cmake'
 )
 
 depends=('devkita64-cmake' 'switch-tools' 'uam' 'switch-pkg-config')
@@ -21,10 +23,14 @@ package() {
   cp "$srcdir"/aarch64-none-elf-cmake "$pkgdir"/opt/devkitpro/portlibs/switch/bin/
   install -d "$pkgdir"/opt/devkitpro/cmake
   cp "${srcdir}"/Switch.cmake "$pkgdir"/opt/devkitpro/cmake
+  cp "${srcdir}"/Switch2.cmake "$pkgdir"/opt/devkitpro/cmake
   install -d "$pkgdir"/opt/devkitpro/cmake/Platform
   cp "${srcdir}"/NintendoSwitch.cmake "$pkgdir"/opt/devkitpro/cmake/Platform
+  cp "${srcdir}"/NintendoSwitch2.cmake "$pkgdir"/opt/devkitpro/cmake/Platform
 
 }
 sha256sums=('c6e861e5d12da69638e1fae7eb8b48e9632371fe34c3c37920a6aa178fab53df'
             'c73bb5a328f33ff210228dd93d1257c88bc96722fd16b2dc0702aa57e962ebb0'
-            'db6cbc7f3e9bfcbe45f9745a9a5b9ed8ac54b358a7ac4c491f6850c6e3ee8287')
+            '58d3889c63506dc4a2b1ef896e472bade51b4a26162131b86088d408010f3d20'
+            'e0d61a93c189484da036901f37b5e4b6e6dcfe93053c688ca68879f51f2d5ba5'
+            'df643731a8536dcd35d85dd097b929b3f295b17f01353683350c97c5965209d8')
