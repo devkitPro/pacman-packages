@@ -1,7 +1,7 @@
 # Maintainer: WinterMute <davem@devkitpro.org>
 pkgname=switch-cmake
-pkgver=1.6.0
-pkgrel=2
+pkgver=1.6.1
+pkgrel=1
 pkgdesc="CMake support for Nintendo Switch"
 arch=('any')
 url='https://devkitpro.org/'
@@ -32,5 +32,5 @@ package() {
 sha256sums=('c6e861e5d12da69638e1fae7eb8b48e9632371fe34c3c37920a6aa178fab53df'
             'c73bb5a328f33ff210228dd93d1257c88bc96722fd16b2dc0702aa57e962ebb0'
             '58d3889c63506dc4a2b1ef896e472bade51b4a26162131b86088d408010f3d20'
-            'e0d61a93c189484da036901f37b5e4b6e6dcfe93053c688ca68879f51f2d5ba5'
+            '89af4e0fba410af450bc09d878f3a59e31fccb691f4070937960b7843ba9c3af'
             'df643731a8536dcd35d85dd097b929b3f295b17f01353683350c97c5965209d8')
